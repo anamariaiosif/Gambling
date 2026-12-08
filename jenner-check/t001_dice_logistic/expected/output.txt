@@ -1,0 +1,330 @@
+                                                   The Jenner System               17:29 Tuesday, December 8, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.DATA4PAPER        Observations          64
+                          Member Type          DATA                   Variables             11
+                          Engine               PARQUET                Indexes               0
+                          Created              12/08/2026 17:29:58    Deleted Observations  0
+                          Last Modified        12/08/2026 17:29:58    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Filename           /tmp/work/r_bea2e0f57c8a4cc2aac7da855a9a8e45/work/4d72d3bb-b39b-4378-93ad-f1b5cb821f33/data4paper.par
+                   quet
+Release Created    1.5.137
+Host Created       LINUX
+Inode Number       15534946
+Access Permission  rw-r--r--
+File Size (bytes)  8396
+
+
+                                              Variables in Creation Order
+
+                                         #    Variable              Type    Len
+
+                                         1    SubID                 Num       8
+                                         2    Group                 Char      3
+                                         3    Age                   Num       8
+                                         4    FSIQ                  Num       8
+                                         5    Gender                Char      1
+                                         6    NIH_FluidCog_Unadj    Num       8
+                                         7    NumberGood            Num       8
+                                         8    NumberBad             Num       8
+                                         9    AllTrials             Num       8
+                                        10    Group01               Num       8
+                                        11    AGE_yr                Num       8
+
+
+                                                     GAMBLING\Dice
+                                                   The Jenner System               17:29 Tuesday, December 8, 2026     2
+
+                                                  The MEANS Procedure
+
+                Variable               N            Mean         Std Dev         Minimum         Maximum
+                ----------------------------------------------------------------------------------------
+                AGE_yr                64            17.2             3.1            12.0            22.8
+                FSIQ                  64           106.1            10.3            74.0           125.0
+                NIH_FluidCog_Unadj    63           109.7            10.0            83.0           129.0
+                ----------------------------------------------------------------------------------------
+
+
+                                                     GAMBLING\Dice
+                                                   The Jenner System               17:29 Tuesday, December 8, 2026     3
+
+                                                  The MEANS Procedure
+
+                        N
+             Group    Obs    Variable     N            Mean         Std Dev         Minimum         Maximum
+             ----------------------------------------------------------------------------------------------
+             ASD       32    FSIQ        32           105.8            11.0            74.0           125.0
+                             AGE_yr      32            17.1             2.8            12.1            21.9
+
+             TYP       32    FSIQ        32           106.4             9.7            77.0           123.0
+                             AGE_yr      32            17.3             3.4            12.0            22.8
+             ----------------------------------------------------------------------------------------------
+
+
+                                                     GAMBLING\Dice
+                                                   The Jenner System               17:29 Tuesday, December 8, 2026     4
+
+                                                  The TTEST Procedure
+                                                    Variable:  FSIQ
+
+                 Group       Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 ASD                              32     105.8   10.9646    1.9383   74.0000     125.0
+                 TYP                              32     106.4    9.6682    1.7091   77.0000     123.0
+                 Diff (1-2)  Pooled                    -0.5938   10.3367    2.5842                    
+                 Diff (1-2)  Satterthwaite             -0.5938              2.5842                    
+
+                 Group       Method             Mean     95% CL Mean       Std Dev    95% CL Std Dev  
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 ASD                           105.8     101.9     109.8   10.9646    8.7903   14.5772
+                 TYP                           106.4     102.9     109.9    9.6682    7.7511   12.8537
+                 Diff (1-2)  Pooled          -0.5938   -5.7595    4.5720   10.3367    8.7944   12.5402
+                 Diff (1-2)  Satterthwaite   -0.5938   -5.7611    4.5736                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            62     -0.23    0.8190
+                                 Satterthwaite  Unequal      61.044     -0.23    0.8190
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F        31        31      1.29    0.4877
+                                                  The TTEST Procedure
+                                                   Variable:  AGE_yr
+
+                 Group       Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 ASD                              32   17.1120    2.7743    0.4904   12.0833   21.9167
+                 TYP                              32   17.3177    3.4462    0.6092   12.0000   22.8333
+                 Diff (1-2)  Pooled                    -0.2057    3.1283    0.7821                    
+                 Diff (1-2)  Satterthwaite             -0.2057              0.7821                    
+
+                 Group       Method             Mean     95% CL Mean       Std Dev    95% CL Std Dev  
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 ASD                         17.1120   16.1118   18.1122    2.7743    2.2241    3.6883
+                 TYP                         17.3177   16.0752   18.5602    3.4462    2.7629    4.5817
+                 Diff (1-2)  Pooled          -0.2057   -1.7691    1.3576    3.1283    2.6616    3.7952
+                 Diff (1-2)  Satterthwaite   -0.2057   -1.7705    1.3591                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            62     -0.26    0.7934
+                                 Satterthwaite  Unequal      59.296     -0.26    0.7934
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F        31        31      1.54    0.2327
+
+
+                                                     GAMBLING\Dice
+                                                   The Jenner System               17:29 Tuesday, December 8, 2026     5
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  FSIQc
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max          19
+                                                99%               19
+                                                95%               16
+                                                90%               13
+                                                75% Q3             8
+                                                50% Median         1
+                                                25% Q1            -6
+                                                10%              -11
+                                                5%               -17
+                                                1%               -32
+                                                0% Min           -32
+
+
+                                                     GAMBLING\Dice
+                                                   The Jenner System               17:29 Tuesday, December 8, 2026     6
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  AGE_c
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max     5.63333
+                                                99%          5.63333
+                                                95%          4.80000
+                                                90%          4.55000
+                                                75% Q3       2.67500
+                                                50% Median   0.05000
+                                                25% Q1      -2.74167
+                                                10%         -4.11667
+                                                5%          -4.61667
+                                                1%          -5.20000
+                                                0% Min      -5.20000
+
+
+                                                     GAMBLING\Dice
+                                                   The Jenner System               17:29 Tuesday, December 8, 2026     7
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                             AllTrials    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                                    18          64      100.00            64       100.00
+
+                                                     GAMBLING\Dice
+                                                   The Jenner System               17:29 Tuesday, December 8, 2026     8
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information              
+
+                                      Data Set                    WORK.INDATA     
+                                      Response Variable (Events)  NumberBad       
+                                      Response Variable (Trials)  AllTrials       
+                                      Model                       binary logit    
+                                      Optimization Technique      Fisher's scoring
+
+                                         Number of Observations Read        64
+                                         Number of Observations Used        64
+                                         Sum of Frequencies Read          1152
+                                         Sum of Frequencies Used          1152
+
+                                                    Response Profile               
+
+                                     Ordered Value  Binary Outcome  Total Frequency
+                                     -------------  --------------  ---------------
+                                                 1  Event                       233
+                                                 2  Nonevent                    919
+
+                                                Class Level Information       
+
+                                                              Design Variables
+                                          Class     Value                     
+                                          --------  --------  ----------------
+                                          Group01   0                        0
+                                                    1                        1
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                  Model Fit Statistics                     
+
+                                                             Intercept and Covariates
+                             Criterion  Intercept Only  Log Likelihood  Full Log Likelihood
+                             ---------  --------------  --------------  -------------------
+                             AIC              1162.099        1059.652              458.306
+                             SC               1167.149        1100.046              498.700
+                             -2 Log L         1160.099        1043.652              442.306
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio    116.4478         7      <.0001
+                                   Score               116.6632         7      <.0001
+                                   Wald                103.5186         7      <.0001
+
+                                                      Joint Tests                        
+
+                               Effect                     DF  Wald Chi-Square  Pr > ChiSq
+                               -------------------  --------  ---------------  ----------
+                               Group01                     1          32.7581      <.0001
+                               FSIQc                       1           1.2205      0.2693
+                               FSIQc*Group01               1          16.5479      <.0001
+                               AGE_c                       1           7.9866      0.0047
+                               AGE_c*Group01               1          21.7157      <.0001
+                               FSIQc*AGE_c                 1           9.0555      0.0026
+                               FSIQc*AGE_c*Group01         1          15.7947      <.0001
+
+NOTE: Under full-rank parameterizations, Type 3 effect tests are replaced by joint tests. The joint test for an effect  
+is a test that all the parameters associated with that effect are zero. Such joint tests might not be equivalent to Type
+3 effect tests under GLM parameterization.                                                                              
+
+                                                    Analysis of Maximum Likelihood Estimates                                                    
+
+Parameter                            DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq  Standardized Estimate  Label                    
+-------------------  --------  --------  --------  --------------  ---------------  ----------  ---------------------  -------------------------
+Intercept                             1   -2.0829          0.1431         211.7544      <.0001                      .  Intercept                
+Group01              1                1    1.0104          0.1765          32.7581      <.0001                 0.2787  Group01 1                
+FSIQc                                 1   -0.0163          0.0148           1.2205      0.2693                -0.0917  FSIQc                    
+FSIQc*Group01        1                1    0.0789          0.0194          16.5479      <.0001                 0.3322  FSIQc * Group01 1        
+AGE_c                                 1    0.1196          0.0423           7.9866      0.0047                 0.2033  AGE_c                    
+AGE_c*Group01        1                1   -0.2636          0.0566          21.7157      <.0001                -0.2808  AGE_c * Group01 1        
+FSIQc*AGE_c                           1   -0.0143         0.00475           9.0555      0.0026                -0.2197  FSIQc * AGE_c            
+FSIQc*AGE_c*Group01  1                1    0.0256         0.00643          15.7947      <.0001                 0.2981  FSIQc * AGE_c * Group01 1
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      71.3  Somers' D     0.436
+                             Percent Discordant      27.7  Gamma         0.440
+                             Percent Tied             1.0  Tau-a         0.141
+                             Pairs                 214127  c             0.718
+
+                            Parameter Estimates and Profile-Likelihood Confidence Intervals
+
+                                                                     95% Confidence Limits
+                            Parameter                      Estimate                       
+                            -------------------  --------  --------  ----------  ---------
+                            Intercept                       -2.0829     -2.3762    -1.8135
+                            Group01              1           1.0104      0.6700     1.3637
+                            FSIQc                           -0.0163     -0.0446     0.0136
+                            FSIQc*Group01        1           0.0789      0.0406     0.1168
+                            AGE_c                            0.1196      0.0377     0.2042
+                            AGE_c*Group01        1          -0.2636     -0.3757    -0.1536
+                            FSIQc*AGE_c                     -0.0143     -0.0237   -0.00504
+                            FSIQc*AGE_c*Group01  1           0.0256      0.0130     0.0383
+
+
+                                                     GAMBLING\Dice
+                                                   The Jenner System               17:29 Tuesday, December 8, 2026     9
+
+                                                Var
+                                         Obs    Name     Quantile      Estimate
+
+                                           1    FSIQc    100% Max          19
+                                           2    FSIQc    99%               19
+                                           3    FSIQc    95%               16
+                                           4    FSIQc    90%               13
+                                           5    FSIQc    75% Q3             8
+                                           6    FSIQc    50% Median         1
+                                           7    FSIQc    25% Q1            -6
+                                           8    FSIQc    10%              -11
+                                           9    FSIQc    5%               -17
+                                          10    FSIQc    1%               -32
+                                          11    FSIQc    0% Min           -32
+
+
+                                                     GAMBLING\Dice
+                                                   The Jenner System               17:29 Tuesday, December 8, 2026    10
+
+                                                Var
+                                         Obs    Name     Quantile      Estimate
+
+                                           1    AGE_c    100% Max       5.63333
+                                           2    AGE_c    99%            5.63333
+                                           3    AGE_c    95%            4.80000
+                                           4    AGE_c    90%            4.55000
+                                           5    AGE_c    75% Q3         2.67500
+                                           6    AGE_c    50% Median     0.05000
+                                           7    AGE_c    25% Q1        -2.74167
+                                           8    AGE_c    10%           -4.11667
+                                           9    AGE_c    5%            -4.61667
+                                          10    AGE_c    1%            -5.20000
+                                          11    AGE_c    0% Min        -5.20000
+
+
+                                                     GAMBLING\Dice
