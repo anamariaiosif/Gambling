@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_dice_logistic",
+  "source_file": "DiceAnalysis4Paper.sas",
+  "source_blob_sha": "7c5710659688dce7bde7953fdf5527c723dfe176",
+  "source_commit": "2f35f100a16ac106a6ea9aa366a01288dceddc6d",
+  "notes": "Dice analysis through the final PROC LOGISTIC model and quartile tables; CSV import replaced with the same rows as inline datalines; later steps omitted."
+}

@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-08T17:30:15.689781Z",
+  "_captured_run_id": "r_bea2e0f57c8a4cc2aac7da855a9a8e45",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.DATA4PAPER has 64 observations and 11 variables.",
+    "NOTE: The data set WORK.INDATA has 64 observations and 15 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

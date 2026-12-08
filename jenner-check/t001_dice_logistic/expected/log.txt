@@ -1,0 +1,194 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          ********************************************************************************************;
+4          *                                                                                          	*;
+5          * STUDY        : 	COCOA                                                 			    	*;
+6          *                                                                                          	*;
+7          * PROGRAM      : 	DiceAnalysis4Paper.sas                                                 		*;
+8          *                                                                                       	*;
+9          * FUNCTION     : 	This is a program to import and analyze the Dice Data			                    *;
+10         * AUTHOR       : 	Ana-Maria Iosif 														*;		                                                               *;
+11         * REQUESTED BY : 	Marjorie Solomon/Marie Krug					                          	*;
+12         *                             	                                                            *;
+13         *********************************************************************************************;
+14         *********************************************************************************************;
+15
+16         footnote "GAMBLING\Dice" ;
+17
+18         *IMPORT DATA;
+19
+20         data data4paper;
+21         infile datalines dsd firstobs=1 truncover;
+22         input SubID Group :$3. Age FSIQ Gender :$1. NIH_FluidCog_Unadj NumberGood NumberBad AllTrials Group01 AGE_yr;
+23         datalines;
+88         ;
+89         run;
+NOTE: DATA WORK.DATA4PAPER
+
+NOTE: Processing inline DATALINES (64 lines)
+
+NOTE: The data set WORK.DATA4PAPER has 64 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+90
+91         PROC CONTENTS data=data4paper varnum;
+92         RUN;
+NOTE: PROC CONTENTS data=WORK.DATA4PAPER
+
+93
+94         proc means data=data4paper maxdec=1;
+95         var age_yr fsiq NIH_FluidCog_Unadj;
+96         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+97
+98         *CENTER CONTINUOUS VARIABLES;
+99         data indata;
+100        set data4paper;
+101        dx01=(group="ASD");
+102        *CREATE NEW VARIABLES;
+103        FSIQc=FSIQ-106;
+104        AGE_c=AGE_yr-17.2;
+105        fluid_c=NIH_FluidCog_Unadj-110;
+106        run;
+NOTE: DATA WORK.INDATA
+
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 105:27
+
+NOTE: There were 64 observations read from the data set WORK.DATA4PAPER.
+NOTE: The data set WORK.INDATA has 64 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+107
+108        *********************************************************************************************;
+109        *********************************************************************************************;
+110
+111        *DESCRIPTIVES;
+112        proc means data=indata maxdec=1;
+113           var FSIQ AGE_yr;
+114           class group;
+115        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+116        proc ttest data=indata;
+117           var FSIQ AGE_yr;
+118           class group;
+119        run;
+NOTE: PROC TTEST data=WORK.INDATA
+
+NOTE: PROC TTEST statement used.
+120        *********************************************************************************************;
+121        *********************************************************************************************;
+122
+123        ods output quantiles=iqquant;
+124        proc univariate data=indata;
+125           ods select quantiles;
+126           var FSIQc ;
+127        run;
+NOTE: PROC UNIVARIATE
+128
+129         ods output quantiles=agequant;
+130        proc univariate data=indata;
+131           ods select quantiles;
+132           var  AGE_c;
+133        run;
+NOTE: PROC UNIVARIATE
+134
+135
+136        PROC freq data=indata ;
+137        tables alltrials;
+138        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+139
+140        proc sql noprint;
+141           select estimate
+142           into :iqlist
+143           separated by ' '
+144           from iqquant
+145           where quantile in ("25% Q1","50% Median","75% Q3");
+146        run;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+147        proc sql noprint;
+148           select estimate
+149           into :agelist
+150           separated by ' '
+151           from agequant
+152           where quantile in ("25% Q1","50% Median","75% Q3");
+153        run;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+154
+155        *************************************************************;
+156        *************************************************************;
+157        *************************************************************;
+158        *********************************************************************************************;
+159        *************************************************************;
+160        *FINAL MODEL;
+161        proc logistic data=indata  plots(only)=effect(x=AGE_c LINK)
+162        plots(only)=effect(x=fsiqc LINK) plots(only label)=(dfbetas dpc influence phat);
+163        class group01 (param=ref )/ref=FIRST;
+164        model NumberBad/AllTrials=group01| fsiqc| AGE_c/  clparm=pl clodds=pl stb parmlabel;
+165        run;
+NOTE: PROC LOGISTIC data=WORK.INDATA
+
+166
+167        *********************************************************************************************;
+168        *********************************************************************************************;
+169        *SAVE THE ESTIMATES FOR PLOTS;
+170        *********************************************************************************************;
+171        *********************************************************************************************;
+172        proc print data=iqquant;run;
+NOTE: PROC PRINT data=WORK.IQQUANT
+
+
+NOTE: There were 11 observations read from the data set WORK.IQQUANT.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+173        /*
+174        Obs VarName Quantile Estimate
+175        1 FSIQc 100% Max 19
+176        2 FSIQc 99% 19
+177        3 FSIQc 95% 16
+178        4 FSIQc 90% 13
+179        5 FSIQc 75% Q3 8
+180        6 FSIQc 50% Median 1
+181        7 FSIQc 25% Q1 -6
+182        8 FSIQc 10% -11
+183        9 FSIQc 5% -17
+184        10 FSIQc 1% -32
+185        11 FSIQc 0% Min -32
+186        */
+187        proc print data=agequant;run;
+NOTE: PROC PRINT data=WORK.AGEQUANT
+
+
+NOTE: There were 11 observations read from the data set WORK.AGEQUANT.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+188        /*
+189        Quantiles (Definition 5)
+190        Level Quantile
+191        100% Max 5.63333
+192        99% 5.63333
+193        95% 4.80000
+194        90% 4.55000
+195        75% Q3 2.67500
+196        50% Median 0.05000
+197        25% Q1 -2.74167
+198        10% -4.11667
+199        5% -4.61667
+200        1% -5.20000
+201        0% Min -5.20000
+202        */
+203
